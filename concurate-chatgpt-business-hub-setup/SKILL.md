@@ -7,7 +7,7 @@ description: "Claim your business on ChatGPT start to finish. Give it your websi
 
 This skill helps you claim your business on ChatGPT from start to finish. It guides you through claiming the business, verifying it, filling in the profile, uploading a product feed, and setting up the Business Agent: business information, instructions, tagline, conversation starters, and anything else Business Hub asks for. Give it your website and it reads the key pages, then drafts the text for every field in the required format: the profile, business info, instructions, tagline, conversation starters and the product feed CSV. It uses only facts from your site or facts you confirm, and anything it couldn't verify comes back to you as a question instead of a guess. Works for any business. Just ask.
 
-The feature launched in beta on 10 Nov 2026 and OpenAI edits the help article often (it was updated 9 Dec 2026). Before advising, re-read the sources below with WebFetch or a browser. If a label or rule on screen differs from this skill, trust the screen and the live article, and say so.
+The feature launched in beta on 10 Nov 2026 and OpenAI edits the help article often (it was updated again on 11 Dec 2026). Before advising, re-read the sources below with WebFetch or a browser. If a label or rule on screen differs from this skill, trust the screen and the live article, and say so.
 
 ## Sources (cite these, re-check before use)
 - Help: Setting up your business on ChatGPT: https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt
@@ -20,6 +20,12 @@ The feature launched in beta on 10 Nov 2026 and OpenAI edits the help article of
 
 ## What it is, in one paragraph
 Business Hub lets an owner or authorized representative claim a business profile in ChatGPT, keep its information current, connect a product feed, see aggregate insights (mentions, website clicks, discovery topics), and, if eligible, publish a Business Agent. The agent answers customer questions from the business's information and instructions in a labeled chat separate from ChatGPT's own answers, and links out to the website. It cannot complete purchases, make bookings, or check a customer's order, and it does not use a business's ChatGPT plugin. Claiming does not raise rankings, and ads do not influence ChatGPT's answers.
+
+## Who is eligible: U.S. and outside the U.S.
+Sources disagree on the page, so read them carefully:
+- The announcement's original text (10 Nov 2026) says agents are for "eligible ecommerce and online service businesses in the U.S." Its own update of 19 Nov 2026, shown at the top of the same page, says ecommerce and online service businesses based outside the U.S. are now eligible to claim and publish agents.
+- The help article says eligible businesses with a website, including those outside the U.S., can set up an agent. Outside the U.S., some local listings can be claimed by business phone or website domain; the options depend on the location selected in Business Hub.
+- So: treat the 19 Nov update and the help article as current. For a business outside the U.S., say it is eligible as an ecommerce or online service business, tell the person to select their location in Business Hub to see which claim methods it offers, and add "confirm eligibility for your country in Business Hub" to the open questions. Never tell a non-U.S. business it is ineligible from the announcement's original text alone.
 
 ## First, check the urgent setting
 When an eligible business is claimed, Business Hub auto-creates an agent from the website and any product feed. If **Publish automatically** is on, the agent is scheduled to go live **three days after it is ready**. If the person has not reviewed it yet, tell them to open Agent builder now and either turn off Publish automatically or select **Cancel launch** until the text is right.
@@ -65,7 +71,8 @@ Format rules that cause rejections:
 - UTF-8; one row per purchasable item or variant; IDs as strings; booleans lowercase `true`/`false`.
 - Money as `79.99 USD` (decimal point, no thousands separator, ISO currency code). `sale_price` must be above zero, below `price`, same currency.
 - `availability` must be a recognized value; blank rows are rejected.
-- Absolute, public HTTPS product and image URLs, on the profile's exact hostname (www vs shop matters).
+- Absolute, publicly accessible product and image URLs. The spec accepts HTTP or HTTPS and prefers HTTPS, so use HTTPS wherever the site supports it. `image_url` should be a direct image file (JPEG or PNG), not a page.
+- Product links must use the same full hostname as the website on the profile, including prefixes such as `www` or `shop`. This rule comes from the help article (a link rejected after Persona approval is usually a hostname mismatch), not from the feed spec.
 - Omit unknown optional values; never write `null`, `n/a` or `unknown` (except `availability=unknown`).
 - Title about 150 characters max, description about 5,000.
 - Standard uploads target `US` with `store_country` = `US` (check the spec for other markets).
@@ -140,7 +147,15 @@ Violations can mean flagged content, a paused or removed agent, or loss of agent
 1. Ask for: the business website, whether the claim and Persona are approved, whether Publish automatically is on, and any approved facts (pricing, policies, FAQ, brand voice).
 2. Re-check the live help article for changes.
 3. Read the website (home, product, pricing, FAQ, security or privacy, contact pages). Use only facts found there or confirmed by the person; list anything unconfirmed as an open question instead of putting it in the agent.
-4. Deliver, ready to paste: description, Business info, Guidelines, tagline, 3 to 5 starters, and the test script with expected answers.
+4. Deliver, in this order, ready to paste:
+   1. The urgent warning: check **Publish automatically** now (see "First, check the urgent setting").
+   2. What to have ready for the claim and Persona, including the exact legal name on registration documents.
+   3. Profile: description, category, and delivery and return policy wording (or a note that the site publishes none).
+   4. Product feed decision: skip it for a service or SaaS business with no purchasable catalog; otherwise the feed method and a CSV that follows the spec.
+   5. Agent builder fields: agent name, header color, tagline, 3 to 5 conversation starters, Business info, Guidelines.
+   6. Open questions: every fact you could not confirm from the site or the person, with eligibility for their country if they are outside the U.S. Keep these out of the agent text.
+   7. The test script with expected answers.
+   Cite the page each fact came from.
 5. End with the checklist below.
 
 ## Checklist
